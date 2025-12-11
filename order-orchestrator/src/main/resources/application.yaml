@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: order-orchestrator
+  datasource:
+    url: jdbc:postgresql://localhost:5432/agentverify_io_db
+    username: user01
+    password: test123
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    consumer:
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      group-id: order-orchestrator-group
+    properties:
+      spring.json.trusted.packages: "*"
+    bootstrap-servers: localhost:9094,localhost:9092
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer

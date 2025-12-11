@@ -1,0 +1,20 @@
+curl --location 'http://localhost:8080/v1/order' \
+--header 'Content-Type: application/json' \
+--data '{
+  "customerId": "cust-456",
+  "restaurantId": "rest-789",
+  "items": [
+    {
+      "itemId": "item-1",
+      "name": "Pizza",
+      "quantity": 2,
+      "price": 250
+    }
+  ],
+  "totalAmount": 500,
+  "deliveryAddress": {
+    "street": "123 Main St",
+    "city": "Mumbai",
+    "zipCode": "400001"
+  }
+}'
